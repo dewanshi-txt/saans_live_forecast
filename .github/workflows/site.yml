@@ -1,0 +1,57 @@
+name: Update and publish site
+on:
+  schedule:
+    - cron: "25 * * * *"   # hourly; GitHub may start it a few minutes late
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore stored readings
+        run: |
+          mkdir -p state
+          if git ls-remote --exit-code origin live-data >/dev/null; then
+            git fetch --depth 1 origin live-data
+            git archive FETCH_HEAD | tar -x -C state
+          fi
+      - name: Fetch readings and forecast
+        env:
+          DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
+        run: python -m pipeline.update --state state --out site/data
+      # One replaced commit on its own branch, so main's history stays readable.
+      - name: Store readings
+        run: |
+          cd state
+          git init -q -b live-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Latest readings"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            push -q --force "https://github.com/$GITHUB_REPOSITORY" live-data
+        env:
+          TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

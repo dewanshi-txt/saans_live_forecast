@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saans NCR: air quality now and tomorrow</title>
+<meta name="description" content="Station-level air quality and 1, 6 and 24 hour forecasts for Delhi, Ghaziabad, Noida, Gurugram and Faridabad.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23c2452d'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1><span lang="hi">साँस</span> Saans NCR</h1>
+  <p id="stamp" role="status">Loading readings</p>
+</header>
+<main>
+  <p id="stale" class="notice" hidden></p>
+  <section class="now" aria-labelledby="place">
+    <div class="pick">
+      <label for="station">Station</label>
+      <select id="station"></select>
+    </div>
+    <h2 id="place" class="sr"></h2>
+    <div class="reading">
+      <p class="big" id="aqi">&nbsp;</p>
+      <div><p class="cat" id="cat"></p><p id="advice"></p></div>
+    </div>
+    <ol class="ahead" id="ahead"></ol>
+    <figure>
+      <figcaption>Past 72 hours and the next 24 <span class="key"><i class="k-line"></i>Reported <i class="k-dash"></i>Forecast <i class="k-band"></i>8 in 10 chance</span></figcaption>
+      <div class="plot" id="trend"></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="pm-h">
+    <h2 id="pm-h">PM2.5 over the next two days</h2>
+    <p class="sub" id="pm-sub">Loading the regional outlook</p>
+    <div class="plot" id="pm"></div>
+  </section>
+
+  <section aria-labelledby="all-h">
+    <h2 id="all-h">Every station</h2>
+    <div class="filters" id="cities" role="group" aria-label="Filter by city"></div>
+    <table><thead><tr><th scope="col">Station</th><th scope="col" class="n">Now</th><th scope="col" class="n">+24 h</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+
+  <section aria-labelledby="score-h">
+    <h2 id="score-h">How good is the forecast?</h2>
+    <p class="sub">Average miss, in AQI points, on every station-hour of 2025, a year the scored model never saw. The comparison is assuming the air stays exactly as it is now.</p>
+    <table><thead><tr><th scope="col">Ahead</th><th scope="col" class="n">This model</th><th scope="col" class="n">No change</th><th scope="col" class="n">Better by</th></tr></thead><tbody id="scores"></tbody></table>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">Where this comes from</h2>
+    <p>Station readings are the Air Quality Index published by India's Central Pollution Control Board (CPCB). The index averages the past 24 hours, so it reacts slowly: a sudden spike outside your door shows up late.</p>
+    <p>The PM2.5 outlook is a separate regional model from Copernicus (CAMS), through <a href="https://open-meteo.com/">Open-Meteo</a>. Its grid is about 45 km wide, so it describes the city and not a street.</p>
+    <p>Training history: <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a>, under the Open Database License. This is a student project. For official advisories, use CPCB.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

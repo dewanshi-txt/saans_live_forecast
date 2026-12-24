@@ -1,0 +1,457 @@
+[
+{
+"id": "site_100401",
+"name": "Wave City, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_100407",
+"name": "Maidan Garhi, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100408",
+"name": "Burari, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100409",
+"name": "Badarpur, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100410",
+"name": "Chhawla, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100411",
+"name": "Vasundhara Enclave, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100412",
+"name": "Jharoda Kalan, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100413",
+"name": "Ghummanhera, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100415",
+"name": "Karala, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100416",
+"name": "Uttam Nagar, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100417",
+"name": "Tikri Kalan, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100418",
+"name": "Ghoga, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100422",
+"name": "Nangloi, Delhi-DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100423",
+"name": "NIH Narela, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_100425",
+"name": "New Tehsil-Loni, Ghaziabad-UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_100426",
+"name": "Sector-39, Noida-UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_100427",
+"name": "Sector-110, Noida-UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_100428",
+"name": "Sector-150, Noida-UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_100429",
+"name": "Shiv Nadar University, Greater Noida-UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_100434",
+"name": "Ghodi Bachheda, Greater Noida-UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_100436",
+"name": "Gaur Yamuna City, Greater Noida-UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_100438",
+"name": "Dasna Dehat, Ghaziabad-UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_100445",
+"name": "Rauni, Greater Noida-UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_100447",
+"name": "Gautam Buddha University, Greater Noida-UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_100448",
+"name": "Sector-143, Noida-UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_103",
+"name": "CRRI Mathura Road, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_104",
+"name": "Burari Crossing, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_105",
+"name": "North Campus, DU, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_106",
+"name": "IGI Airport (T3), Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_107",
+"name": "Pusa, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_108",
+"name": "Aya Nagar, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_109",
+"name": "IMD Lodhi Road, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_111",
+"name": "Sector-62, Noida - IITM",
+"city": "Noida"
+},
+{
+"id": "site_113",
+"name": "Shadipur, Delhi - CPCB",
+"city": "Delhi"
+},
+{
+"id": "site_114",
+"name": "IHBAS, Dilshad Garden, Delhi - CPCB",
+"city": "Delhi"
+},
+{
+"id": "site_115",
+"name": "NSIT Dwarka, Delhi - CPCB",
+"city": "Delhi"
+},
+{
+"id": "site_117",
+"name": "ITO, Delhi - CPCB",
+"city": "Delhi"
+},
+{
+"id": "site_118",
+"name": "DTU, Delhi - CPCB",
+"city": "Delhi"
+},
+{
+"id": "site_119",
+"name": "Sirifort, Delhi - CPCB",
+"city": "Delhi"
+},
+{
+"id": "site_122",
+"name": "Mandir Marg, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_124",
+"name": "R K Puram, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_125",
+"name": "Punjabi Bagh, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1420",
+"name": "Ashok Vihar, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1421",
+"name": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1422",
+"name": "Dwarka-Sector 8, Delhi - DPCC ",
+"city": "Delhi"
+},
+{
+"id": "site_1423",
+"name": "Jahangirpuri, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1424",
+"name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1425",
+"name": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1426",
+"name": "Narela, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1427",
+"name": "Najafgarh, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1428",
+"name": "Okhla Phase-2, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1429",
+"name": "Nehru Nagar, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1430",
+"name": "Rohini, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1431",
+"name": "Patparganj, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1432",
+"name": "Sonia Vihar, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1434",
+"name": "Wazirpur, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1435",
+"name": "Vivek Vihar, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_144",
+"name": "Vasundhara, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_146",
+"name": "Vikas Sadan, Gurugram - HSPCB",
+"city": "Gurugram"
+},
+{
+"id": "site_153",
+"name": "Sector-125, Noida - UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_1541",
+"name": "Knowledge Park-III, Greater Noida - UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_1560",
+"name": "Bawana, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1561",
+"name": "Mundka, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1562",
+"name": "Sri Aurobindo Marg, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_1563",
+"name": "Pusa, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_263",
+"name": "Sector- 16A, Faridabad - HSPCB",
+"city": "Faridabad"
+},
+{
+"id": "site_301",
+"name": "Anand Vihar, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_5024",
+"name": "Alipur, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_5025",
+"name": "NISE Gwal Pahari, Gurugram - IITM",
+"city": "Gurugram"
+},
+{
+"id": "site_5081",
+"name": "Sanjay Nagar, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_5082",
+"name": "Indirapuram, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_5083",
+"name": "Loni, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_5121",
+"name": "Knowledge Park - V, Greater Noida - UPPCB",
+"city": "Greater Noida"
+},
+{
+"id": "site_5122",
+"name": "Sector-116, Noida - UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_5123",
+"name": "Sector-1, Noida - UPPCB",
+"city": "Noida"
+},
+{
+"id": "site_5340",
+"name": "New Industrial Town, Faridabad - HSPCB",
+"city": "Faridabad"
+},
+{
+"id": "site_5341",
+"name": "Sector 30, Faridabad - HSPCB",
+"city": "Faridabad"
+},
+{
+"id": "site_5342",
+"name": "Sector 11, Faridabad - HSPCB",
+"city": "Faridabad"
+},
+{
+"id": "site_5344",
+"name": "Teri Gram, Gurugram - HSPCB",
+"city": "Gurugram"
+},
+{
+"id": "site_5345",
+"name": "Sector-51, Gurugram - HSPCB",
+"city": "Gurugram"
+},
+{
+"id": "site_5393",
+"name": "Chandni Chowk, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_5395",
+"name": "Lodhi Road, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_6060",
+"name": "IIT Delhi, Delhi - IITM",
+"city": "Delhi"
+},
+{
+"id": "site_6076",
+"name": "JNU, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_6077",
+"name": "NSUT Jaffarpur, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_6078",
+"name": "Cantonment Area, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_6079",
+"name": "Commonwealth Sports Complex, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_6080",
+"name": "IGNOU Maidan Garhi, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_6081",
+"name": "Talkatora Garden, Delhi - DPCC",
+"city": "Delhi"
+},
+{
+"id": "site_6088",
+"name": "Govindpuram, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+},
+{
+"id": "site_6091",
+"name": "Ved Vihar-Loni, Ghaziabad - UPPCB",
+"city": "Ghaziabad"
+}
+]

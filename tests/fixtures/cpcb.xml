@@ -1,0 +1,10 @@
+<AqIndex><Country id="India"><State id="Delhi"><City id="Delhi">
+<Station id="Anand Vihar, Delhi - DPCC" lastupdate="24-12-2026 18:00:00" latitude="28.64" longitude="77.31">
+<Pollutant_Index id="PM2.5" Min="210" Max="390" Avg="312"/><Pollutant_Index id="PM10" Min="150" Max="300" Avg="240"/>
+<Air_Quality_Index Value="312" Predominant_Parameter="PM2.5"/></Station>
+<Station id="ITO, Delhi - CPCB" lastupdate="24-12-2026 18:00:00"><Pollutant_Index id="PM2.5" Min="NA" Max="NA" Avg="NA"/></Station>
+</City></State><State id="UttarPradesh"><City id="Greater_Noida">
+<Station id="Knowledge Park - V, Greater Noida - UPPCB" lastupdate="24-12-2026 18:00:00">
+<Pollutant_Index id="PM2.5" Avg="280"/><Air_Quality_Index Value="280"/></Station></City>
+<City id="Agra"><Station id="Sanjay Palace, Agra - UPPCB" lastupdate="24-12-2026 18:00:00"><Air_Quality_Index Value="90"/></Station></City>
+</State></Country></AqIndex>
