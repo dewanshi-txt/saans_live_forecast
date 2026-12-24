@@ -1,6 +1,10 @@
 # Saans NCR
 
+**Live site: [Saans NCR](https://dewanshi-txt.github.io/saans_live_forecast/)**
+
 Air quality now, and 1, 6 and 24 hours ahead, for stations across Delhi, Ghaziabad, Noida, Greater Noida, Gurugram and Faridabad. A GitHub Action refreshes it every hour. There is no server to run or pay for.
+
+Built by Dewanshi, final-year B.Tech Computer Science (AI) student.
 
 ## Results
 
@@ -38,7 +42,7 @@ It forecasts CPCB's AQI because that is the reading published live. That index i
 2. **Settings → Pages → Source: GitHub Actions**.
 3. **Actions → Update and publish site → Run workflow**.
 
-Optional but recommended: get a free key from [data.gov.in](https://data.gov.in/) and add it under **Settings → Secrets and variables → Actions** as `DATA_GOV_IN_KEY`. It is the backup when CPCB's own feed does not answer.
+Recommended: get a free key from [data.gov.in](https://data.gov.in/) and add it under **Settings → Secrets and variables → Actions** as `DATA_GOV_IN_KEY`. Sign-up may ask for identity verification through Jan Parichay. Without the key, the site relies on CPCB's own feed, which may not answer from GitHub's servers.
 
 If no source answers, the page says it is not live and gives the time of its last reading. The "Fetch readings and forecast" step in the Action log shows which source failed. GitHub pauses scheduled workflows in public repos after 60 days without activity; re-enable them in the Actions tab.
 
