@@ -85,23 +85,40 @@ def from_cpcb():
     return parse_cpcb(r.content)
 
 
+# Asked for by city, not state: spellings differ between the two lists, and a
+# state's first page can end before the cities we need.
+CITY_NAMES = ("Delhi", "Ghaziabad", "Noida", "Greater Noida", "Greater_Noida",
+              "Gurugram", "Gurgaon", "Faridabad")
+
+
 def from_data_gov():
     key = os.environ.get("DATA_GOV_IN_KEY")
     if not key:
         raise RuntimeError("DATA_GOV_IN_KEY not set")
-    records = []
-    for state in ("Delhi", "Uttar_Pradesh", "Haryana"):
-        for offset in range(0, 3000, 500):
+    records, errors = [], []
+    for city in CITY_NAMES:
+        offset = 0
+        for _ in range(60):  # the server may return fewer rows than we ask for
             r = requests.get(DATA_GOV, headers=HEADERS, timeout=60, params={
                 "api-key": key, "format": "json", "limit": 500, "offset": offset,
-                "filters[state]": state})
-            if not r.ok:  # do not raise: the exception text would print the key
-                raise RuntimeError(f"data.gov.in answered HTTP {r.status_code}")
-            page = r.json().get("records", [])
-            records += page
-            if len(page) < 500:
+                "filters[city]": city})
+            if not r.ok:  # never print the URL: it holds the key
+                errors.append(f"{city}: HTTP {r.status_code}")
                 break
-    return parse_data_gov(records)
+            body = r.json()
+            page = body.get("records", [])
+            records += page
+            offset += len(page)
+            if not page or offset >= int(body.get("total") or 0):
+                break
+    if not records:
+        raise RuntimeError("data.gov.in: " + ("; ".join(errors) or "no records"))
+    rows = parse_data_gov(records)
+    count = {c: sum(r["city"] == c for r in rows) for c in NCR_CITIES}
+    print("[data.gov.in] by city:", ", ".join(f"{c} {n}" for c, n in count.items()))
+    if errors:
+        print("[data.gov.in] problems:", "; ".join(errors))
+    return rows
 
 
 def fetch():
