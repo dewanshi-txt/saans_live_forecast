@@ -12,6 +12,7 @@ import pandas as pd
 
 from .features import HORIZONS, QUANTILES, build_features
 from .sources import fetch, norm
+from .weather import add_weather, fetch_weather
 
 ROOT = Path(__file__).resolve().parents[1]
 KEEP = pd.Timedelta(days=10)
@@ -36,14 +37,14 @@ def merge(hist, rows, stations):
     return hist[hist["time"] > hist["time"].max() - KEEP]
 
 
-def forecast(m, city_of, models):
+def forecast(m, city_of, models, wx=None):
     """{station: {h: (lo, mid, hi)}} from the last hour in m. Missing now -> skipped."""
     x = build_features(m, city_of, [m.index[-1]])
-    x = x[x["now"].notna()]
+    x = add_weather(x[x["now"].notna()], city_of, wx)
     now = x["now"].to_numpy()
     out = {s: {} for s in x.index.get_level_values(1)}
     for h in HORIZONS:
-        p = np.sort(np.stack([now + models[h, q].predict(x) for q in QUANTILES]), axis=0)
+        p = np.sort(np.stack([now + models[h, q].predict(x[models[h, q].feature_name()]) for q in QUANTILES]), axis=0)
         for s, v in zip(out, np.clip(p, 1, 500).round().astype(int).T.tolist()):
             out[s][h] = v
     return out
@@ -54,14 +55,14 @@ def load_models(folder=ROOT / "models"):
             for h in HORIZONS for q in QUANTILES}
 
 
-def build(hist, stations, source, now, models):
+def build(hist, stations, source, now, models, wx=None):
     end = hist["time"].max()
     grid = pd.date_range(hist["time"].min(), end, freq="h")
     m = hist.pivot(index="time", columns="station", values="aqi").reindex(grid)
     # A station that skipped the newest hour keeps its last value for up to 2 h.
     m = m.ffill(limit=2)
     city_of = {s: stations[s]["city"] for s in m.columns}
-    fc = forecast(m, city_of, models)
+    fc = forecast(m, city_of, models, wx)
     pm = hist[hist["time"] == end].set_index("station")["pm25_index"]
     items = []
     for s, f in fc.items():
@@ -73,7 +74,7 @@ def build(hist, stations, source, now, models):
                           forecast={str(h): r for h, r in f.items()}))
     items.sort(key=lambda r: -r["aqi"])
     return dict(generated=f"{now:%Y-%m-%dT%H:%M}+05:30", observed=f"{end:%Y-%m-%dT%H:%M}+05:30",
-                source=source, fresh_hours=FRESH / pd.Timedelta(hours=1), stations=items)
+                source=source, weather=wx is not None, fresh_hours=FRESH / pd.Timedelta(hours=1), stations=items)
 
 
 def main():
@@ -99,7 +100,8 @@ def main():
         hist = merge(hist, rows, stations)
         meta.write_text(json.dumps(source))
     label = (source or (json.loads(meta.read_text()) if meta.exists() else "bundled sample"))
-    doc = build(hist, stations, label, now, load_models())
+    wx = None if a.offline else fetch_weather()
+    doc = build(hist, stations, label, now, load_models(), wx)
     (a.out / "latest.json").write_text(json.dumps(doc, separators=(",", ":")))
     (a.out / "metrics.json").write_text((ROOT / "models" / "metrics.json").read_text())
     hist.to_csv(hf, index=False)
