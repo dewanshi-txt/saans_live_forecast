@@ -1,6 +1,7 @@
 # Saans NCR
 
 **Live site: [Saans NCR](https://dewanshi-txt.github.io/saans_live_forecast/)**
+**Project report: [PDF, 5 pages](docs/Saans_NCR_Report.pdf)**
 
 Air quality now, and 1, 6 and 24 hours ahead, for stations across Delhi, Ghaziabad, Noida, Greater Noida, Gurugram and Faridabad. A GitHub Action refreshes it every hour. There is no server to run or pay for.
 
